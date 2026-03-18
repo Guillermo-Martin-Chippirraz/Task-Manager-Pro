@@ -1,0 +1,106 @@
+Evaluación global del proyecto.
+Nota final: 7.8/10
+Es un proyecto funcional, coherente, bien estructurado y que demuestra
+que se ha entendido la mayoría de los conceptos clave del itinerario.
+Hay puntos fuertes muy sólidos y también áreas claras de mejora que llevarían
+fácilmente al 9 o incluso al 10.
+
+Desglose:
+1. Estructura del proyecto: 8.5/10
+    Puntos fuertes
+        · Estructura clara: components, pages, context, types.
+        · Rutas bien organizadas con <Outlet />.
+        · Separación razonable entre pantallas y componentes.
+        · Uso correcto de BrowserRouter, AuthProvider y App.
+    Áreas de mejora
+        · Algunos componentes están en components cuando deberán estar en pages
+          (por ejemplo, TaskFormPage está bien, pero TaskForm no debería existir como
+          componente si no se usa).
+        · Falta un directorio services para separar la lógica de acceso a localStorage.
+2. Login simulado: 7.5/10
+    Puntos fuertes
+        · Reducer bien planteado.
+        · Contexto global bien implementado.
+        · Navegación correcta tras login.
+        · Manejo de errores correcto.
+    Áreas de mejora
+        · Guardar usuarios en localStorage usando la clave del nombre del usuario, lo 
+        cual rompe la consistencia.
+        Lo correcto sería guardar todos los usuarios en un array bajor "users".
+        · El login busca usuarios en localStorage.getItem(state.username) en vez de "users".
+        
+    Esto funciona, pero no es escalable ni consistente.
+3. Registro de usuarios: 7/10
+    Puntos fuertes
+        · Reducer bien hecho.
+        · Validación básica de email.
+        · Persistencia en localStorage.
+    Áreas de mejora
+        · La expresión regular del email no es válida.
+        · Se guarda cada usuario con una clave distinta
+        (localStorage.setItem(newUser.name, ...)) en vez de en un array global.
+        · No compruebas si el usuario ya existe.
+4. CRUD de tareas: 7.5/10
+    Puntos fuertes
+        · Crear y editar tareas funciona.
+        · TaskFormPage está bien planteado.
+        · Uso correcto de useParams.
+        · Persistencia en localStorage.
+    Áreas de mejora
+        · No hay borrado de tareas (requisito del CRUD).
+        · TaskForm tiene un bug grave:
+        Llama a setTask() dentro del render si taskProp.id != 0, lo que provoca
+        renders infinitos.
+        · TaskCard navega usando task.title en vez de task.id.
+5. Filtros: 8/10
+    Puntos fuertes
+        · TaskSearcher funciona bien.
+        · Filtra por usuario y por título.
+        · Código claro y sencillo.
+    Áreas de mejora
+        · Falta filtrar por estado (completada / no completada).
+        · Falta un toggle para mostrar todas / solo completadas / solo pendientes.
+6. Persistencia en localStorage: 7/10
+    Puntos fuertes
+        · Persistencia implementada en login, signup y tareas.
+        · Lectura y escritura coherente en la mayoría de los casos.
+    Áreas de mejora
+        · Inconsistencia en el almacenamiento de usuarios.
+        · No se guardan las tareas actualizadas en TaskForm (falta
+        localStorage.setItem("tasks", ...)).
+        · No hay un servicio centralizado para manejar localStorage.
+7. Rutas y navegación: 9/10
+    Puntos fuertes
+        · Rutas anidadas bien resueltas.
+        · Uso correcto de index.
+        · Navegación programática bien implementada.
+        · Solucionado correctamente el error de rutas absolutas.
+    Áreas de mejora
+        · Falta proteger rutas (no hay PrivateRoute)
+        · Falta redirigir si el usuario no está logueado.
+8. TypeScript: 8/10
+    Puntos fuertes
+        · Tipos bien definidos (User, Task, LoginStatus, etc.).
+        · Reducers tipados correctamente.
+        · Props tipadas.
+    Áreas de mejora
+        · TaskCard(task: Task) debería ser ({ task }): { task: Task }).
+        · TaskForm(taskProp: Task) debería recibir props correctamente.
+        · Falta un tipo para el array de tareas en localStorage.
+9. Componentes y reutilización: 7.5/10
+    Puntos fuertes
+        · FAB bien implementado
+        · TaskSearcher bien encapsulado.
+        · LoginForm y SignForm bien estructurados.
+    Áreas de mejora
+        · TaskForm y TaskFormPage para separar lógica de UI.
+10. Integración general: 8/10
+    Puntos fuertes
+        · Todo funciona: login, signup, tareas, filtros, navegación.
+        · El proyecto es coherente y completo.
+        · Se nota entendimiento en el flujo de datos y el uso de context.
+    Áreas de mejora
+        · Falta borrar tareas.
+        · Falta proteger rutas.
+        · Falta unificar el almacenamiento de usuarios.
+        · Falta un servicio de tareas.
